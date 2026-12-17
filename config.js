@@ -68,7 +68,7 @@ const CONFIG = {
   // फ़ोटो: assets/ में फ़ोटो डालो और यहाँ नाम लिखो, जैसे "assets/photo1.webp". खाली = प्लेसहोल्डर।
   gallery: ["", "", "", "", "", ""],
 
-  footerFamilies: "The Family Name & Family Name Families",
+  footerFamilies: "With Best Wishes From Both Sen Families",
   thanks: "Your presence will make our day complete. Thank you for being part of our story.",
 
   // जो सेक्शन नहीं चाहिए उसे false कर दो
