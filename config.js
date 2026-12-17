@@ -90,7 +90,7 @@ const CONFIG = {
     timeline: true,
     venue: true,
     rsvp: true,
-    gallery: true,
+    gallery: false,
     calendar: true,
     music: true,
   },
