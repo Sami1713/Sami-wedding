@@ -15,7 +15,7 @@ const CONFIG = {
   countdownTo: "wedding",
 
   // RSVP का मैसेज इस WhatsApp नंबर पर जाएगा (देश कोड के साथ, बिना + के)
-  rsvpWhatsApp: "+918528891377",
+  rsvpWhatsApp: "8528891377",
 
   // गाना: assets/music.mp3 में अपनी royalty-free फ़ाइल डालो। न डालना हो तो "" छोड़ दो।
   music: "assets/music.mp3",
