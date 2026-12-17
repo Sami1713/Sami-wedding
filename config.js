@@ -20,20 +20,33 @@ const CONFIG = {
   // गाना: assets/music.mp3 में अपनी royalty-free फ़ाइल डालो। न डालना हो तो "" छोड़ दो।
   music: "assets/music.mp3",
 
-  events: [
-    {
+  events: [   {
       id: "haldi",
       theme: "haldi",
-      name: "Haldi & Mehendi",
+      name: "Haldi",
       date: "10 February 2027",
-      time: "07:00 PM",
-      start: "2027-02-10T11:00:00+05:30",
+      time: "12:00 PM",
+      start: "2027-02-10T12:00:00+05:30",
+      hours: 3,
+      venue: "Om Shanti Nagar, Jhansi",
+      address: "Near Kali Mandir, Jhansi, Uttar Pradesh 284002",
+      map: "https://maps.app.goo.gl/ATGgpCbkwCuTTAZ87?g_st=ic",
+      about: "Turmeric, music and lots of laughter.",
+      dress: "Yellow",
+    },
+    {
+      id: "mehendi",
+      theme: "mehendi",
+      name: "Mehendi",
+      date: "10 February 2027",
+      time: "7:00 PM",
+      start: "2027-02-10T19:00:00+05:30",
       hours: 4,
       venue: "Om Shanti Nagar, Jhansi",
       address: "Near Kali Mandir, Jhansi, Uttar Pradesh 284002",
-      map: "https://maps.app.goo.gl/qWy2DRdXUXRW9Q6H6?g_st=ic",
-      about: "Turmeric, henna, folk songs and lots of laughter.",
-      dress: "Yellow and green",
+      map: "https://maps.app.goo.gl/ATGgpCbkwCuTTAZ87?g_st=ic",
+      about: "Henna, folk songs and an evening of dance.",
+      dress: "Green",
     },
     {
       id: "wedding",
