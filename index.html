@@ -17,6 +17,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-label="Open the invitation">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="seal">
+    <div class="ganesh" data-ganesh></div>
+    <p class="gtxt">॥ श्री गणेशाय नमः ॥</p>
+    <p class="gnames" id="gateNames"></p>
+    <button class="btn solid open" id="open" type="button">Tap to open</button>
+  </div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <path id="petal" d="M0 0 C-14 -30 -10 -60 0 -80 C10 -60 14 -30 0 0Z"/>
@@ -36,6 +45,7 @@
   <header class="hero" id="top">
     <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#mandala"/></svg>
     <p class="guest" id="guest" hidden></p>
+    <div class="ganesh hg" data-ganesh></div>
     <p class="om" aria-hidden="true">॥ श्री गणेशाय नमः ॥</p>
     <p class="tag" id="tagline"></p>
     <h1><span id="groom"></span><span class="amp">&amp;</span><span id="bride"></span></h1>
