@@ -1,5 +1,6 @@
 (() => {
   const C = CONFIG;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (id) => document.getElementById(id);
   const text = (id, v) => { const e = $(id); if (e) e.textContent = v; };
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -64,7 +65,10 @@
       const d = Math.floor(s / 86400); s -= d * 86400;
       const h = Math.floor(s / 3600); s -= h * 3600;
       const m = Math.floor(s / 60); s -= m * 60;
-      text("cd-d", d); text("cd-h", h); text("cd-m", m); text("cd-s", s);
+      [["cd-d", d], ["cd-h", h], ["cd-m", m], ["cd-s", s]].forEach(([id, v]) => {
+        const n = $(id);
+        if (n.textContent != v) { n.textContent = v; if (!reduce) { n.classList.remove("flip"); void n.offsetWidth; n.classList.add("flip"); } }
+      });
     };
     tick(); setInterval(tick, 1000);
   }
@@ -119,5 +123,51 @@
         mb.setAttribute("aria-label", on ? "Play background music" : "Pause background music");
       });
     }
+  }
+
+  // ---------- Animations ----------
+  const GD = ["M12 100a88 88 0 1 0 176 0a88 88 0 1 0 -176 0","M70 64 L74 38 L87 52 L100 26 L113 52 L126 38 L130 64","M68 66 Q100 56 132 66","M100 68 V84 M92 72 Q92 82 100 82 Q108 82 108 72","M72 72 C30 60 18 108 38 136 C52 154 74 138 80 112","M128 72 C170 60 182 108 162 136 C148 154 126 138 120 112","M66 88 C48 90 42 112 52 126","M134 88 C152 90 158 112 148 126","M76 70 C72 96 80 116 92 126","M124 70 C128 96 120 116 108 126","M84 94 Q91 89 98 94","M102 94 Q109 89 116 94","M94 102 C90 126 92 150 106 162 C120 172 136 160 128 146 C123 138 113 144 118 154","M106 102 C110 122 108 138 114 146","M86 124 C76 132 72 146 80 154","M60 184 Q80 168 100 184 Q120 168 140 184","M76 186 Q100 160 124 186"];
+  const GANESH = '<svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="95" stroke-width="1" stroke-dasharray="2 5"/>' +
+    GD.map((d, i) => `<path pathLength="1" style="--i:${i}" d="${d}"/>`).join("") +
+    '<circle cx="91" cy="96" r="1.8" fill="currentColor"/><circle cx="109" cy="96" r="1.8" fill="currentColor"/><circle cx="100" cy="42" r="3" fill="currentColor"/></svg>';
+  document.querySelectorAll("[data-ganesh]").forEach((n) => { n.innerHTML = GANESH; });
+
+  const petals = () => {
+    const box = el("div", "petals"); box.setAttribute("aria-hidden", "true");
+    const cols = ["#f0a500", "#ecd593", "#d9486b", "#e8782a"];
+    for (let i = 0; i < 14; i++) {
+      const p = el("i");
+      p.style.cssText = `left:${Math.random() * 100}%;--s:${8 + Math.random() * 10}px;--t:${11 + Math.random() * 10}s;--w:${(Math.random() * 80 - 40) | 0}px;background:${cols[i % 4]};animation-delay:${-Math.random() * 14}s`;
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+  };
+  const start = () => { document.body.classList.add("go"); document.body.classList.remove("locked"); if (!reduce) petals(); };
+  const gate = $("gate");
+  if (gate) {
+    text("gateNames", `${C.groom} & ${C.bride}`);
+    if (reduce) { gate.remove(); start(); }
+    else {
+      document.body.classList.add("locked");
+      $("open").addEventListener("click", () => {
+        gate.classList.add("opened"); start();
+        if (C.music && C.features.music !== false && au) {
+          au.play().then(() => { mb.setAttribute("aria-pressed", "true"); mb.setAttribute("aria-label", "Pause background music"); }).catch(() => {});
+        }
+        setTimeout(() => gate.remove(), 2400);
+      });
+    }
+  }
+
+  // Scroll reveal
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll(".sec h2,.rule,.lead,.ev,.v,.count div,.gallery figure,.cals,.rsvp,.foot>*").forEach((n) => {
+      n.classList.add("rv");
+      n.style.setProperty("--d", ([...n.parentNode.children].indexOf(n) % 6) * 0.12 + "s");
+      io.observe(n);
+    });
   }
 })();
