@@ -140,3 +140,17 @@ body:not(.go) .hero>:not(.mandala){opacity:0;animation:none}
 @keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes fall{0%{transform:translate(0,-6vh) rotate(0)}50%{transform:translate(var(--w),55vh) rotate(180deg)}100%{transform:translate(calc(var(--w)*-.6),112vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ganesh path{stroke-dashoffset:0!important}.gtxt,.gnames,.open{opacity:1!important}}
+
+/* ===== Ganesh image ===== */
+.ganesh img{display:block;width:100%;height:auto;clip-path:inset(0 0 100% 0);opacity:0}
+.gate .ganesh img{animation:unveil 2.8s cubic-bezier(.3,.6,.2,1) .2s forwards,glow 3.2s 3s ease-in-out infinite}
+.go .hg img{animation:unveil 2.4s cubic-bezier(.3,.6,.2,1) .3s forwards,glow 3.2s 2.8s ease-in-out infinite}
+.seal .ganesh{width:min(60vw,240px)}
+.hg{width:170px}
+@keyframes unveil{from{clip-path:inset(0 0 100% 0);opacity:0;transform:scale(.92)}to{clip-path:inset(0);opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ganesh img{clip-path:none!important;opacity:1!important}}
+
+/* ===== gate safety: image never overflows, button always reachable ===== */
+.gate{overflow-y:auto}
+.seal .ganesh{width:min(60vw,240px);width:min(60vw,240px,30svh)}
+.seal .ganesh img{width:100%;height:auto}
