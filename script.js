@@ -126,10 +126,7 @@
   }
 
   // ---------- Animations ----------
-  const GD = ["M12 100a88 88 0 1 0 176 0a88 88 0 1 0 -176 0","M70 64 L74 38 L87 52 L100 26 L113 52 L126 38 L130 64","M68 66 Q100 56 132 66","M100 68 V84 M92 72 Q92 82 100 82 Q108 82 108 72","M72 72 C30 60 18 108 38 136 C52 154 74 138 80 112","M128 72 C170 60 182 108 162 136 C148 154 126 138 120 112","M66 88 C48 90 42 112 52 126","M134 88 C152 90 158 112 148 126","M76 70 C72 96 80 116 92 126","M124 70 C128 96 120 116 108 126","M84 94 Q91 89 98 94","M102 94 Q109 89 116 94","M94 102 C90 126 92 150 106 162 C120 172 136 160 128 146 C123 138 113 144 118 154","M106 102 C110 122 108 138 114 146","M86 124 C76 132 72 146 80 154","M60 184 Q80 168 100 184 Q120 168 140 184","M76 186 Q100 160 124 186"];
-  const GANESH = '<svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="95" stroke-width="1" stroke-dasharray="2 5"/>' +
-    GD.map((d, i) => `<path pathLength="1" style="--i:${i}" d="${d}"/>`).join("") +
-    '<circle cx="91" cy="96" r="1.8" fill="currentColor"/><circle cx="109" cy="96" r="1.8" fill="currentColor"/><circle cx="100" cy="42" r="3" fill="currentColor"/></svg>';
+  const GANESH = '<img src="ganesh.png" alt="" decoding="async">';
   document.querySelectorAll("[data-ganesh]").forEach((n) => { n.innerHTML = GANESH; });
 
   const petals = () => {
