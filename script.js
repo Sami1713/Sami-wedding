@@ -1,6 +1,9 @@
+window.addEventListener("error", function () { var g = document.getElementById("gate"); if (g && g.parentNode) g.parentNode.removeChild(g); document.body.className = "go"; });
 (() => {
   const C = CONFIG;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lite = reduce || (navigator.hardwareConcurrency || 4) <= 3 || (navigator.deviceMemory || 4) <= 2 || !!(navigator.connection && navigator.connection.saveData);
+  if (lite) document.documentElement.classList.add("lite");
   const $ = (id) => document.getElementById(id);
   const text = (id, v) => { const e = $(id); if (e) e.textContent = v; };
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -36,15 +39,16 @@
     evBox.appendChild(a);
   });
 
-  // Venues (unique by name)
+  // Venues, grouped: each card lists the events held there
   const vBox = $("venues");
   if (vBox) {
-    const seen = new Set();
-    C.events.forEach((e) => {
-      if (seen.has(e.venue)) return; seen.add(e.venue);
-      const v = el("div", "v", `<h3>${esc(e.venue)}</h3><p>${esc(e.address)}</p>
-        <a class="btn solid" href="${esc(e.map)}" target="_blank" rel="noopener">${PIN} Open in Google Maps</a>`);
-      vBox.appendChild(v);
+    const groups = new Map();
+    C.events.forEach((e) => { if (!groups.has(e.venue)) groups.set(e.venue, []); groups.get(e.venue).push(e); });
+    groups.forEach((list, name) => {
+      const f = list[0];
+      const rows = list.map((e) => `<li data-theme="${esc(e.theme || "wedding")}"><b>${esc(e.name)}</b><span>${esc(e.date)} &middot; ${esc(e.time)}</span></li>`).join("");
+      vBox.appendChild(el("div", "v", `<h3>${esc(name)}</h3><p class="addr">${esc(f.address)}</p><ul class="vev">${rows}</ul>
+        <a class="btn solid" href="${esc(f.map)}" target="_blank" rel="noopener">${PIN} Open in Google Maps</a>`));
     });
   }
 
@@ -105,7 +109,9 @@
         ? `Hello! This is ${name}. We will gladly attend the wedding of ${C.groom} & ${C.bride}. Guests: ${$("rCount").value}.`
         : `Hello! This is ${name}. We regret that we cannot attend the wedding of ${C.groom} & ${C.bride}. Best wishes to you both!`;
       text("rNote", "Opening WhatsApp to send your reply...");
-      window.open(`https://wa.me/${C.rsvpWhatsApp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      const url = `https://wa.me/${C.rsvpWhatsApp}?text=${encodeURIComponent(msg)}`;
+      if (yes && !lite) { const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 46, true); setTimeout(() => { location.href = url; }, 900); }
+      else location.href = url;
     }));
   }
 
@@ -125,6 +131,24 @@
     }
   }
 
+
+  // ---------- Guest details form + family contacts ----------
+  const digits = (s) => String(s).replace(/\D/g, "");
+  const mk = (cls, id, html) => { const s = el("section", cls, html); s.id = id; return s; };
+  if (C.guestForm && C.features.guestForm !== false) {
+    const sec = mk("sec gold", "details", `<h2>Please share your details</h2><div class="rule" aria-hidden="true"></div>
+      <p class="lead">Every guest, please fill this short form. It helps us arrange your stay and welcome you properly.</p>
+      <ul class="need"><li>Phone number</li><li>District and state</li><li>How many guests are coming</li></ul>
+      <a class="btn dark" href="${esc(C.guestForm)}" target="_blank" rel="noopener">Fill the guest form</a>
+      <p class="note2">It takes less than a minute.</p>`);
+    const fam = document.querySelector('[aria-labelledby="h-family"]');
+    if (fam) fam.parentNode.insertBefore(sec, fam.nextSibling);
+  }
+  if (Array.isArray(C.contacts) && C.contacts.length && C.features.contacts !== false) {
+    const cards = C.contacts.map((p) => `<div class="p"><b>${esc(p.name)}</b><span>${esc(p.role || "")}</span><div class="pb"><a class="btn solid" href="tel:+${digits(p.phone)}">Call</a><a class="btn line" href="https://wa.me/${digits(p.phone)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join("");
+    document.querySelector("main").appendChild(mk("sec light", "contact", `<h2>Need help? Reach us</h2><div class="rule" aria-hidden="true"></div><div class="people">${cards}</div>`));
+  }
+
   // ---------- Animations ----------
   const GANESH = '<img src="ganesh.png" alt="" decoding="async">';
   document.querySelectorAll("[data-ganesh]").forEach((n) => { n.innerHTML = GANESH; });
@@ -139,7 +163,7 @@
     }
     document.body.appendChild(box);
   };
-  const start = () => { document.body.classList.add("go"); document.body.classList.remove("locked"); if (!reduce) petals(); };
+  const start = () => { document.body.classList.add("go"); document.body.classList.remove("locked"); if (!lite) petals(); };
   const gate = $("gate");
   if (gate) {
     text("gateNames", `${C.groom} & ${C.bride}`);
@@ -166,5 +190,42 @@
       n.style.setProperty("--d", ([...n.parentNode.children].indexOf(n) % 6) * 0.12 + "s");
       io.observe(n);
     });
+  }
+
+  // ---------- v3: toran, diyas, stars, sparks, confetti ----------
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function burst(x, y, n, rect) {
+    if (lite) return;
+    const cols = ["#f0a500", "#ecd593", "#d9486b", "#e8782a", "#fff3c4", "#c9a24b"];
+    for (let i = 0; i < n; i++) {
+      const s = el("i", "spark" + (rect ? " r" : ""));
+      const a = rnd(0, 6.283), d = rnd(40, rect ? 170 : 110);
+      s.style.cssText = `--x:${x}px;--y:${y}px;--dx:${(Math.cos(a) * d) | 0}px;--dy:${(Math.sin(a) * d - (rect ? 60 : 0)) | 0}px;--rot:${rnd(-360, 360) | 0}deg;background:${cols[i % cols.length]}`;
+      document.body.appendChild(s);
+      setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 1100);
+    }
+  }
+  const tor = el("div", "toran"); tor.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 11; i++) { const f = el("i"); f.style.cssText = `--h:${26 + (i % 3) * 14}px;--d:${(-i * 0.35).toFixed(2)}s`; tor.appendChild(f); }
+  document.querySelector("main").appendChild(tor);
+  const foot = document.querySelector(".foot");
+  if (foot) { const dv = el("div", "diyas", '<span class="diya"><i></i></span><span class="diya"><i></i></span>'); dv.setAttribute("aria-hidden", "true"); foot.appendChild(dv); }
+  if (gate && !lite) for (let i = 0; i < 16; i++) { const t = el("i", "tw"); t.style.cssText = `left:${rnd(3, 97) | 0}%;top:${rnd(3, 97) | 0}%;--d:${rnd(0, 3).toFixed(1)}s`; gate.insertBefore(t, gate.firstChild); }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest("a,button,input,select,label,.hg")) return;
+    burst(e.clientX, e.clientY, 8);
+  });
+  document.querySelectorAll(".hg").forEach((g) => g.addEventListener("click", () => {
+    g.classList.remove("ring"); void g.offsetWidth; g.classList.add("ring");
+    const r = g.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 22);
+  }));
+  if ($("count")) {
+    const zero = new Date(main.start).getTime(); let shown = false;
+    setInterval(() => {
+      if (shown || Date.now() < zero) return;
+      shown = true; text("h-count", "Today we celebrate!");
+      let k = 0; const f = setInterval(() => { burst(rnd(60, innerWidth - 60), rnd(120, innerHeight * 0.5), 26); if (++k > 8) clearInterval(f); }, 700);
+    }, 1000);
   }
 })();
