@@ -2,87 +2,80 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wedding Invitation</title>
 <meta name="description" content="You are warmly invited to our wedding celebrations.">
-<meta name="theme-color" content="#3b0a16">
-<!-- WhatsApp preview: deploy के बाद og:image में अपना पूरा लिंक डालो (assets/og.jpg, 1200x630) -->
+<meta name="theme-color" content="#6e1f2f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="You are invited to our wedding">
 <meta property="og:description" content="Join us in celebrating our wedding. Open for dates, venue and RSVP.">
-<meta property="og:image" content="assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
-<body>
-<div class="gate" id="gate" role="dialog" aria-label="Open the invitation">
-  <div class="door l"></div><div class="door r"></div>
-  <div class="seal">
-    <div class="ganesh" data-ganesh></div>
-    <p class="gtxt">॥ श्री गणेशाय नमः ॥</p>
-    <p class="gnames" id="gateNames"></p>
-    <button class="btn solid open" id="open" type="button">Tap to open</button>
-  </div>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <path id="petal" d="M0 0 C-14 -30 -10 -60 0 -80 C10 -60 14 -30 0 0Z"/>
-    <g id="mandala" fill="none" stroke="currentColor" stroke-width="1.2">
-      <circle r="90"/><circle r="70"/><circle r="12"/>
-      <use href="#petal" transform="rotate(0)"/><use href="#petal" transform="rotate(30)"/>
-      <use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/>
-      <use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/>
-      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(210)"/>
-      <use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(270)"/>
-      <use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(330)"/>
-    </g>
-  </defs>
-</svg>
+<body class="locked">
+<div id="loader" role="status" aria-label="Loading"><i></i></div>
 
-<main>
-  <header class="hero" id="top">
-    <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#mandala"/></svg>
+<div id="stage" hidden>
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <button id="bookBtn" class="bookwrap" type="button" aria-label="Tap the book to open the invitation">
+    <span class="book"><span class="inner"></span>
+      <span class="cover"><img src="ganesh.png" alt="" width="500" height="660"><b id="coverNames"></b></span>
+    </span>
+  </button>
+  <p class="taptxt">Tap the book to open</p>
+</div>
+
+<main id="invite">
+  <header class="p1" id="p1">
+    <div class="toran" id="toran" aria-hidden="true"></div>
     <p class="guest" id="guest" hidden></p>
-    <div class="ganesh hg" data-ganesh></div>
-    <p class="om" aria-hidden="true">॥ श्री गणेशाय नमः ॥</p>
-    <p class="tag" id="tagline"></p>
-    <h1><span id="groom"></span><span class="amp">&amp;</span><span id="bride"></span></h1>
-    <p class="date" id="heroDate"></p>
-    <p class="msg" id="message"></p>
+    <div class="medal"><img src="ganesh.png" alt="Lord Ganesh" width="110" height="145"></div>
+    <p class="tog">Together with their families</p>
+    <h1 class="nm" id="gName"></h1>
+    <p class="sub" id="gPar"></p>
+    <p class="amp" aria-hidden="true">&amp;</p>
+    <h1 class="nm" id="bName"></h1>
+    <p class="sub" id="bPar"></p>
+    <p class="inv" id="message"></p>
+    <a class="down" id="down" href="#sd" aria-label="Scroll down"><span></span></a>
   </header>
 
-  <section class="sec light" aria-labelledby="h-family">
-    <h2 id="h-family">With joy and blessings</h2>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead" id="familyInvite"></p>
-  </section>
-
-  <section class="sec dark" data-feature="countdown" aria-labelledby="h-count">
-    <h2 id="h-count">The celebrations begin in</h2>
-    <div class="count" id="count" role="timer" aria-live="off">
-      <div><b id="cd-d">0</b><span>Days</span></div>
-      <div><b id="cd-h">0</b><span>Hours</span></div>
-      <div><b id="cd-m">0</b><span>Minutes</span></div>
-      <div><b id="cd-s">0</b><span>Seconds</span></div>
+  <section class="sd" id="sd" data-live aria-labelledby="h-sd">
+    <h2 id="h-sd">Save the Date</h2>
+    <p class="hint" id="pullHint">Pull the tassel down</p>
+    <div class="rod" aria-hidden="true"><i></i><i></i></div>
+    <div class="scroll" id="scroll">
+      <div class="sc-in">
+        <i class="rc a"></i><i class="rc b"></i><i class="rc c"></i><i class="rc d"></i>
+        <img src="ganesh.png" alt="" width="56" height="74">
+        <p class="sdl">We are getting married on</p>
+        <p class="sdate" id="sdate"></p>
+        <p class="sdn" id="sdn"></p>
+      </div>
     </div>
+    <button class="tassel" id="tassel" type="button" aria-label="Pull the tassel to reveal the wedding date">
+      <span class="cord"></span><span class="tas"></span><span class="finger" aria-hidden="true">&#128070;</span>
+    </button>
+    <p class="cd" id="cd" role="timer"></p>
+    <button class="btn solid" id="addCal" type="button">Add to calendar</button>
   </section>
 
-  <section class="sec light" data-feature="timeline" aria-labelledby="h-events">
-    <h2 id="h-events">Wedding events</h2>
-    <div class="rule" aria-hidden="true"></div>
-    <div class="events" id="events"></div>
+  <section class="fest" id="fest" data-live aria-labelledby="h-fest">
+    <h2 id="h-fest">Wedding Festivities</h2>
+    <div class="car" id="car" tabindex="0" aria-label="Wedding events. Swipe sideways to see all."></div>
+    <div class="dots" id="dots"></div>
+    <p class="swipe">Swipe to see every event <span>&rarr;</span></p>
   </section>
 
-  <section class="sec dark" data-feature="venue" aria-labelledby="h-venue">
-    <h2 id="h-venue">Venue</h2>
-    <div class="venues" id="venues"></div>
+  <section class="where" id="where" data-live aria-labelledby="h-where">
+    <h2 id="h-where">Location</h2>
+    <div class="maps" id="maps"></div>
   </section>
 
-  <section class="sec light" data-feature="rsvp" aria-labelledby="h-rsvp">
+  <section class="rsvp-s" id="rsvpS" aria-labelledby="h-rsvp">
     <h2 id="h-rsvp">Kindly reply</h2>
-    <div class="rule" aria-hidden="true"></div>
     <form class="rsvp" id="rsvp" novalidate>
       <label for="rName">Your name</label>
       <input id="rName" name="name" autocomplete="name" required>
@@ -96,28 +89,17 @@
     </form>
   </section>
 
-  <section class="sec dark" data-feature="gallery" aria-labelledby="h-gal">
-    <h2 id="h-gal">Our moments</h2>
-    <div class="gallery" id="gallery"></div>
-  </section>
-
-  <section class="sec light" data-feature="calendar" aria-labelledby="h-cal">
-    <h2 id="h-cal">Save the dates</h2>
-    <div class="rule" aria-hidden="true"></div>
-    <div class="cals" id="cals"></div>
-  </section>
+  <footer class="foot" id="foot">
+    <div class="medal sm"><img src="ganesh.png" alt="" width="80" height="106"></div>
+    <h2 class="cant">We can&rsquo;t wait to celebrate with you</h2>
+    <p class="thanks" id="thanks"></p>
+    <p class="fam" id="fam"></p>
+  </footer>
 </main>
 
-<footer class="foot">
-  <svg class="mandala sm" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#mandala"/></svg>
-  <p class="thanks" id="thanks"></p>
-  <p class="fam" id="fam"></p>
-</footer>
-
-<button class="music" id="music" type="button" aria-pressed="false" aria-label="Play background music" data-feature="music" hidden>♪</button>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Play background music" hidden>&#9834;</button>
 <audio id="audio" loop preload="none"></audio>
-
 <script src="config.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
