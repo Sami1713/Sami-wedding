@@ -18,7 +18,7 @@ const CONFIG = {
   rsvpWhatsApp: "8528891377",
 
   // गाना: assets/music.mp3 में अपनी royalty-free फ़ाइल डालो। न डालना हो तो "" छोड़ दो।
-  music: "audio.mp3",
+  music: "assets/audio.mp3",
 
   events: [   {
       id: "haldi",
